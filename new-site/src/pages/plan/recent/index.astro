@@ -1,0 +1,46 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+// `recent`コレクションを取得して日付降順にソート
+const allRecent = await getCollection('recent', ({ data }) => {
+  return data.draft !== true;
+});
+const sortedRecent = allRecent.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout title="最近の活動 | 日本音響学会 音響教育委員会">
+    <nav class="breadcrumbs" aria-label="パンくずリスト">
+        <ol>
+            <li><a href="/">ホーム</a></li>
+            <li><span aria-current="page">最近の活動</span></li>
+        </ol>
+    </nav>
+
+    <article class="content-wrapper">
+        <section class="info-section">
+            <h1 class="section-title" style="font-size: 2rem;">最近の活動</h1>
+            <p style="margin-bottom: 2rem; color: var(--color-text-muted);">音響教育委員会の最近の活動状況をご報告します。</p>
+            
+            {sortedRecent.map((post) => {
+                const dateStr = new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: 'short', day: 'numeric' }).format(post.data.date);
+                return (
+                    <div class="news-card">
+                        <h3 class="news-card-title">
+                            <a href={`/plan/recent/${post.id}`}>{post.data.title}</a>
+                        </h3>
+                        <div class="news-card-body">
+                            <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">
+                                {dateStr}
+                            </p>
+                            <p>{post.body ? post.body.slice(0, 100) + '...' : ''}</p>
+                            <a href={`/plan/recent/${post.id}`} style="font-size: 0.9rem; display: inline-block; margin-top: 0.5rem;">
+                                詳細を見る &rarr;
+                            </a>
+                        </div>
+                    </div>
+                );
+            })}
+        </section>
+    </article>
+</Layout>

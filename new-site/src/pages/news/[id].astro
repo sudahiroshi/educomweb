@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+// 1. 動的なルート（URL）の生成
+export async function getStaticPaths() {
+  const newsEntries = await getCollection('news');
+  return newsEntries.map(entry => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+// 2. 記事データの取得
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+// 日付のフォーマット処理
+const formattedDate = new Intl.DateTimeFormat('ja-JP', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric'
+}).format(entry.data.date);
+---
+
+<Layout title={`${entry.data.title} | 音響教育委員会`}>
+    <nav class="breadcrumbs" aria-label="パンくずリスト">
+        <ol>
+            <li><a href="/">ホーム</a></li>
+            <li><a href="/">お知らせ</a></li>
+            <li><span aria-current="page">{entry.data.title}</span></li>
+        </ol>
+    </nav>
+    
+    <article class="content-wrapper highlight" style="margin-bottom: 3rem;">
+        <h1 class="section-title" style="border: none; margin-bottom: 0.5rem; font-size: 1.8rem;">{entry.data.title}</h1>
+        <p class="news-date" style="margin-bottom: 2rem; display: inline-block;">投稿日: {formattedDate}</p>
+        
+        <!-- Markdownの本文がここに出力されます -->
+        <div class="markdown-body">
+            <Content />
+        </div>
+    </article>
+</Layout>
+
+<style is:global>
+    /* Markdown内部のデザイン用CSS */
+    .markdown-body h2 {
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--color-border);
+    }
+    .markdown-body h3 {
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    .markdown-body ul {
+        list-style-type: disc;
+        padding-left: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .markdown-body p {
+        margin-bottom: 1rem;
+    }
+</style>

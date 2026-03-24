@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const recentEntries = await getCollection('recent');
+  return recentEntries.map(entry => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const formattedDate = new Intl.DateTimeFormat('ja-JP', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric'
+}).format(entry.data.date);
+---
+
+<Layout title={`${entry.data.title} | 音響教育委員会`}>
+    <nav class="breadcrumbs" aria-label="パンくずリスト">
+        <ol>
+            <li><a href="/">ホーム</a></li>
+            <li><a href="/plan/recent">最近の活動</a></li>
+            <li><span aria-current="page">{entry.data.title}</span></li>
+        </ol>
+    </nav>
+    
+    <article class="content-wrapper highlight" style="margin-bottom: 3rem;">
+        <h1 class="section-title" style="border: none; margin-bottom: 0.5rem; font-size: 1.8rem;">{entry.data.title}</h1>
+        <p class="news-date" style="margin-bottom: 2rem; display: inline-block;">開催・報告日: {formattedDate}</p>
+        
+        <div class="markdown-body">
+            <Content />
+        </div>
+    </article>
+</Layout>
+
+<style is:global>
+    /* Markdown用のデザイン統一 */
+    .markdown-body h2 {
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--color-border);
+    }
+    .markdown-body h3 {
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    .markdown-body ul {
+        list-style-type: disc;
+        padding-left: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .markdown-body p {
+        margin-bottom: 1rem;
+    }
+</style>

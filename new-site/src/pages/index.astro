@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+// Markdownファイル群（newsコレクション）を取得し、日付が新しい順に並び替え
+const allNews = await getCollection('news', ({ data }) => {
+  return data.draft !== true;
+});
+const sortedNews = allNews.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout title="音響教育委員会 | 日本音響学会">
+    <nav class="breadcrumbs" aria-label="パンくずリスト">
+        <ol>
+            <li><a href="/">ホーム</a></li>
+            <li><span aria-current="page">お知らせ</span></li>
+        </ol>
+    </nav>
+
+    <article class="content-wrapper">
+        <section class="info-section highlight">
+            <h2 class="section-title">今後の予定</h2>
+            <ul class="news-list">
+                <li>
+                    <span class="news-date" style="background-color: var(--color-accent);">最新</span>
+                    <span class="news-text">YouTube に「<a href="https://www.youtube.com/watch?v=E54oDZGAap0" target="_blank" rel="noopener noreferrer">音響教育チャンネル <span class="icon ext-icon">↗</span></a>」を開設しました!!</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="info-section">
+            <h2 class="section-title">お知らせ（Markdown管理）</h2>
+            
+            <!-- 取得したMarkdown記事を動的に一覧表示 -->
+            {sortedNews.map((news) => {
+                const dateStr = new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: 'short', day: 'numeric' }).format(news.data.date);
+                
+                return (
+                    <div class="news-card">
+                        <h3 class="news-card-title">
+                            <a href={`/news/${news.id}`}>{news.data.title}</a>
+                        </h3>
+                        <div class="news-card-body">
+                            <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.5rem;">
+                                {dateStr}
+                            </p>
+                            <p>{news.body ? news.body.slice(0, 80) + '...' : ''}</p>
+                            <a href={`/news/${news.id}`} style="font-size: 0.9rem; display: inline-block; margin-top: 0.5rem;">
+                                続きを読む &rarr;
+                            </a>
+                        </div>
+                    </div>
+                );
+            })}
+
+            <!-- 以下は固定の過去コンテンツ例 -->
+            <div class="news-card" style="margin-top: 2rem;">
+                <h3 class="news-card-title">スペシャルセッション動画アーカイブ</h3>
+                <div class="news-card-body">
+                    <p>平成25年音響学会春季研究発表会にて、スペシャルセッション「音響分野の発展を支える音響教育とその学術的価値」を開催しました。パネルディスカッションの様子 (WMV形式の動画として視聴可能です):</p>
+                    <ul class="video-list">
+                        <li><a href="http://adlib.rsch.tuis.ac.jp/~akira/edu/meeting/00000.wmv" class="download-link"><span class="icon video-icon">WMV</span> その1 <span class="file-size">(248kbps, 16:33)</span></a></li>
+                        <li><a href="http://adlib.rsch.tuis.ac.jp/~akira/edu/meeting/00001.wmv" class="download-link"><span class="icon video-icon">WMV</span> その2 <span class="file-size">(248kbps, 16:33)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </article>
+</Layout>
