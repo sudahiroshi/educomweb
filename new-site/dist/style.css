@@ -1,0 +1,437 @@
+/* 
+ * 音響教育委員会 リニューアルスタイルシート
+ * 8. 高品質なWebフォントの導入と余白設計
+ * 9. 直感的なUIとマイクロアニメーション
+ */
+
+:root {
+    /* カラーパレットの設定 */
+    --color-primary: #1e3a8a; /* 信頼感のある深いネイビー */
+    --color-primary-light: #3b82f6; 
+    --color-secondary: #0f172a;
+    --color-bg-body: #f8fafc;
+    --color-bg-surface: #ffffff;
+    --color-text-main: #334155;
+    --color-text-muted: #64748b;
+    --color-border: #e2e8f0;
+    --color-hover: #f1f5f9;
+    --color-accent: #ef4444; /* アクセント用の赤 */
+    
+    /* 余白やサイズのシステム */
+    --spacing-1: 0.25rem;
+    --spacing-2: 0.5rem;
+    --spacing-3: 0.75rem;
+    --spacing-4: 1rem;
+    --spacing-6: 1.5rem;
+    --spacing-8: 2rem;
+    --spacing-12: 3rem;
+    
+    /* レイアウト幅 */
+    --sidebar-width: 260px;
+    --max-content-width: 800px;
+    
+    /* トランジション（マイクロアニメーション用） */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* リセット & 基盤スタイル */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    line-height: 1.6;
+    /* 1. レスポンシブ化 & 8. 高品質タイポグラフィ */
+    font-family: 'Inter', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+    color: var(--color-text-main);
+    background-color: var(--color-bg-body);
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* リンクとボタンのリセット */
+a {
+    color: var(--color-primary-light);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover, a:focus-visible {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+h1, h2, h3, h4 {
+    color: var(--color-secondary);
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+/* === ヘッダー (Header) === */
+.site-header {
+    background-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-3) var(--spacing-4);
+    /* 中央揃えとサイドバーとの釣り合い用最大幅 */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.site-title {
+    display: flex;
+    flex-direction: column;
+}
+
+.site-title .org-name {
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.8;
+    letter-spacing: 0.05em;
+}
+
+.site-title h1 {
+    font-size: 1.25rem;
+    color: white;
+    margin: 0;
+}
+.site-title h1 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ハンバーガーメニュー (Mobile Only) */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: var(--spacing-2);
+    color: white;
+}
+
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: white;
+    position: relative;
+    transition: transform var(--transition-normal);
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+}
+
+.hamburger::before { top: -8px; }
+.hamburger::after { top: 8px; }
+
+/* === レイアウトコンテナ (Main Grid / Flex) === */
+.layout-container {
+    display: flex;
+    flex-grow: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* === サイドバーナビゲーション === */
+.sidebar-nav {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    background-color: var(--color-bg-surface);
+    border-right: 1px solid var(--color-border);
+    padding: var(--spacing-6) var(--spacing-4);
+}
+
+.nav-section {
+    margin-bottom: var(--spacing-6);
+}
+
+.nav-section h2 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-3);
+    padding-bottom: var(--spacing-2);
+    border-bottom: 2px solid var(--color-hover);
+}
+
+.nav-section ul li {
+    margin-bottom: var(--spacing-1);
+}
+
+.nav-section ul li a,
+.nav-section ul li .nav-text {
+    display: block;
+    padding: var(--spacing-2) var(--spacing-3);
+    border-radius: 6px;
+    color: var(--color-text-main);
+    font-size: 0.95rem;
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+/* 9. マイクロアニメーション (ホバーエフェクト) */
+.nav-section ul li a:hover {
+    background-color: var(--color-hover);
+    color: var(--color-primary);
+    text-decoration: none;
+    transform: translateX(4px);
+}
+
+.nav-section ul li a.active {
+    background-color: var(--color-primary-light);
+    color: white;
+    font-weight: 600;
+}
+
+.nav-text {
+    color: var(--color-text-muted);
+    cursor: default;
+}
+
+/* === イコライザーアイコンやダウンロード案内 (6. 視覚的整理) === */
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 6px;
+    color: white;
+}
+.zip-icon { background-color: #eab308; }
+.html-icon { background-color: #3b82f6; }
+.video-icon { background-color: #8b5cf6; }
+.ext-icon { 
+    background-color: transparent; 
+    color: inherit; 
+    font-size: 0.9em; 
+    margin-right: 0; 
+    margin-left: 4px;
+}
+
+.file-size {
+    font-size: 0.8em;
+    color: var(--color-text-muted);
+    margin-left: 4px;
+}
+
+/* === メインコンテンツエリア === */
+.main-content {
+    flex-grow: 1;
+    padding: var(--spacing-6) var(--spacing-8);
+    background-color: var(--color-bg-body);
+}
+
+/* 5. パンくずリスト */
+.breadcrumbs {
+    margin-bottom: var(--spacing-6);
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+.breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+}
+.breadcrumbs li {
+    display: flex;
+    align-items: center;
+}
+.breadcrumbs li:not(:last-child)::after {
+    content: '>';
+    margin: 0 8px;
+    opacity: 0.5;
+}
+.breadcrumbs a {
+    color: var(--color-text-muted);
+}
+.breadcrumbs a:hover {
+    color: var(--color-primary);
+}
+
+/* 記事ラッパー (読みやすい幅に制限) */
+.content-wrapper {
+    max-width: var(--max-content-width);
+}
+
+/* セクション設定 (8. 余白設計) */
+.info-section {
+    margin-bottom: var(--spacing-8);
+}
+
+.section-title {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-4);
+    padding-bottom: var(--spacing-2);
+    border-bottom: 2px solid var(--color-border);
+}
+
+.highlight {
+    background-color: white;
+    padding: var(--spacing-6);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid var(--color-accent);
+}
+
+/* リスト形式のお知らせ */
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+
+.news-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+}
+
+.news-date {
+    background-color: var(--color-accent);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* カード型UIの導入 */
+.news-card {
+    background-color: white;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: var(--spacing-4) var(--spacing-6);
+    margin-bottom: var(--spacing-4);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.news-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.news-card-title {
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-2);
+}
+
+.news-card-body p {
+    margin-bottom: var(--spacing-2);
+}
+
+.list-details strong {
+    color: var(--color-secondary);
+}
+.list-details li {
+    margin-bottom: var(--spacing-1);
+    padding-left: 1rem;
+    position: relative;
+}
+.list-details li::before {
+    content: '-';
+    position: absolute;
+    left: 0;
+    color: var(--color-text-muted);
+}
+
+.video-list {
+    margin-top: var(--spacing-2);
+}
+.video-list li {
+    margin-bottom: var(--spacing-2);
+}
+.video-list a {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--color-hover);
+    padding: var(--spacing-2) var(--spacing-3);
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-main);
+}
+.video-list a:hover {
+    background-color: white;
+    border-color: var(--color-primary-light);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* フッター */
+.site-footer {
+    background-color: var(--color-secondary);
+    color: var(--color-text-muted);
+    text-align: center;
+    padding: var(--spacing-6);
+    margin-top: auto;
+}
+
+/* === メディアクエリ (スマートフォン対応) === */
+@media (max-width: 768px) {
+    .layout-container {
+        flex-direction: column;
+    }
+
+    .menu-toggle {
+        display: block; /* スマホでハンバーガーメニュー表示 */
+    }
+
+    /* サイドバーを隠してトグル式にする */
+    .sidebar-nav {
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        border-right: none;
+        padding: 0 var(--spacing-4);
+        transition: max-height var(--transition-normal);
+    }
+    
+    .sidebar-nav.is-open {
+        max-height: 2000px; /* 十分な高さ */
+        padding: var(--spacing-4);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .main-content {
+        padding: var(--spacing-4) var(--spacing-4);
+    }
+    
+    .site-header {
+        position: sticky;
+        top: 0;
+    }
+}
