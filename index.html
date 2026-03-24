@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音響教育委員会 | 日本音響学会</title>
+    <meta name="description" content="一般社団法人 日本音響学会 音響教育委員会のウェブサイトです。音響学の教育と教育研究およびその普及を目的としています。">
+    
+    <!-- 8. 高品質なWebフォントの導入 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 2. HTML5セマンティックマークアップ -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="site-title">
+                <span class="org-name">一般社団法人 日本音響学会</span>
+                <h1><a href="index.html">音響教育委員会</a></h1>
+            </div>
+            
+            <!-- 9. 直感的なUI (ハンバーガーメニュー) -->
+            <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="メニューを開く">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 1. フレームセット廃止とレスポンシブ化 -->
+    <div class="layout-container">
+        
+        <nav id="main-nav" class="sidebar-nav">
+            <div class="nav-content">
+                <!-- 5. 情報構造の整理 -->
+                <div class="nav-section">
+                    <h2>委員会について</h2>
+                    <ul>
+                        <li><a href="index.html" class="active" aria-current="page">お知らせ</a></li>
+                        <li><a href="plan/seturitusyusi.html">設立趣旨</a></li>
+                        <li><span class="nav-text">活動方針</span></li>
+                        <li><a href="plan/recent.html">最近の活動</a></li>
+                        <li><a href="plan/kaisaikiroku.html">過去の主な活動</a></li>
+                        <li><a href="state/members.html">運営委員</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h2>研究発表会</h2>
+                    <ul>
+                        <li><a href="meeting/kenkyuhapyoukai.html">音響学会研究発表会</a></li>
+                        <li><span class="nav-text">共催研究発表会</span></li>
+                        <li><a href="meeting/kokusaikaigi.html">国際会議</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h2>解説記事との連携</h2>
+                    <ul class="link-list">
+                        <!-- 6. ダウンロード資料の視覚的整理 -->
+                        <li>
+                            <a href="jasj6704/try_ir_meas.zip" class="download-link" aria-label="ZIPファイルダウンロード:はじめてのインパルス応答計測">
+                                <span class="icon zip-icon">ZIP</span>
+                                <span class="link-text">はじめてのインパルス応答計測 <span class="file-size">(Vol.67 no.4)</span></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="doc/asj6708/praat.html" class="doc-link">
+                                <span class="icon html-icon">WEB</span>
+                                <span class="link-text">音声分析ソフトウェアPraatを用いた聴取実験 <span class="file-size">(Vol.67 no.8)</span></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h2>音響教育の実践</h2>
+                    <ul>
+                        <li><a href="doc/q_and_a.html">音響に関する質問と答え</a></li>
+                        <li><a href="demo/index.html">音教材とその実演</a></li>
+                        <li><span class="nav-text">ツールとソフトウェア</span></li>
+                        <li><a href="demo/links.html">関連リンク</a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h2>音と博物館</h2>
+                    <ul>
+                        <li><a href="museum/article/index.html">「音の博物館」連載</a></li>
+                        <li><a href="museum/science/index.html">サイエンススクエア(科博)</a></li>
+                        <li><span class="nav-text">博物館での音響展示調査</span></li>
+                    </ul>
+                </div>
+
+                <div class="nav-section external-links">
+                    <h2>各種リンク</h2>
+                    <ul>
+                        <li>
+                            <a href="http://www.asj.gr.jp/" target="_blank" rel="noopener noreferrer">
+                                日本音響学会 本部 <span class="icon ext-icon">↗</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main id="main-content" class="main-content">
+            <!-- 5. パンくずリストの実装 -->
+            <nav class="breadcrumbs" aria-label="パンくずリスト">
+                <ol>
+                    <li><a href="index.html">ホーム</a></li>
+                    <li><span aria-current="page">お知らせ</span></li>
+                </ol>
+            </nav>
+
+            <article class="content-wrapper">
+                <section class="info-section highlight">
+                    <h2 class="section-title">今後の予定</h2>
+                    <ul class="news-list">
+                        <li>
+                            <span class="news-date">最新</span>
+                            <span class="news-text">YouTube に「<a href="https://www.youtube.com/watch?v=E54oDZGAap0" target="_blank" rel="noopener noreferrer">音響教育チャンネル <span class="icon ext-icon">↗</span></a>」を開設しました!!</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="info-section">
+                    <h2 class="section-title">お知らせ</h2>
+                    
+                    <div class="news-card">
+                        <h3 class="news-card-title">第1回音響工作・教材コンテストを開催しました</h3>
+                        <div class="news-card-body">
+                            <ul class="list-details">
+                                <li><strong>日時:</strong> 平成30年3月13日 10:00-12:00</li>
+                                <li><strong>場所:</strong> 日本工業大学 (音響学会春季研究発表会スペシャルセッション)</li>
+                                <li><strong>優秀賞:</strong> <br>1-D-6 音響デバイスの形状について学ぶ、スマートフォン拡声器</li>
+                                <li><strong>実用教材賞:</strong> <br>1-D-1 吸音ファブリックパネルの制作を通して室内の音のひびきを考えてみよう</li>
+                                <li><strong>デモンストレーション賞:</strong> <br>1-D-2 母音を作ろう！アクティビティー・キット</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <h3 class="news-card-title">Acoustical Science and Technology 音響教育特集号</h3>
+                        <div class="news-card-body">
+                            <p>AST誌(日本音響学会英文誌) 37巻4号(2016年7月発行)は、音響教育特集号です。</p>
+                            <p>掲載記事は<a href="https://www.jstage.jst.go.jp/browse/ast/37/4/_contents" target="_blank" rel="noopener noreferrer">J-STAGE <span class="icon ext-icon">↗</span></a>をご覧ください。</p>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <h3 class="news-card-title">音響教育委員会への組織変更について</h3>
+                        <div class="news-card-body">
+                            <p>2016年5月より、音響教育調査研究委員会は、音響学の教育と教育研究およびその普及を主たる目的とした「音響教育委員会」に組織変更いたしました。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card">
+                        <h3 class="news-card-title">日本音響学会誌 音響教育特集号</h3>
+                        <div class="news-card-body">
+                            <p>日本音響学会誌 70巻5号(2014年5月発行)は、音響教育特集号です。</p>
+                            <p>掲載記事は<a href="http://www.asj.gr.jp/journal/04_contents/2014_05.html" target="_blank" rel="noopener noreferrer">音響学会サイト和文誌目次 <span class="icon ext-icon">↗</span></a>をご覧ください。</p>
+                        </div>
+                    </div>
+
+                    <div class="news-card">
+                        <h3 class="news-card-title">スペシャルセッション動画アーカイブ</h3>
+                        <div class="news-card-body">
+                            <p>平成25年音響学会春季研究発表会にて、スペシャルセッション「音響分野の発展を支える音響教育とその学術的価値」を開催しました。</p>
+                            <p>パネルディスカッションの様子 (WMV形式の動画として視聴可能です):</p>
+                            <!-- 6. ダウンロード資料の視覚的整理 -->
+                            <ul class="video-list">
+                                <li><a href="http://adlib.rsch.tuis.ac.jp/~akira/edu/meeting/00000.wmv" class="download-link"><span class="icon video-icon">WMV</span> その1 <span class="file-size">(248kbps, 16:33)</span></a></li>
+                                <li><a href="http://adlib.rsch.tuis.ac.jp/~akira/edu/meeting/00001.wmv" class="download-link"><span class="icon video-icon">WMV</span> その2 <span class="file-size">(248kbps, 16:33)</span></a></li>
+                                <li><a href="http://adlib.rsch.tuis.ac.jp/~akira/edu/meeting/00002.wmv" class="download-link"><span class="icon video-icon">WMV</span> その3 <span class="file-size">(248kbps, 16:34)</span></a></li>
+                                <li><a href="http://adlib.rsch.tuis.ac.jp/~akira/edu/meeting/00003.wmv" class="download-link"><span class="icon video-icon">WMV</span> その4 <span class="file-size">(248kbps, 4:29)</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </article>
+        </main>
+    </div>
+
+    <!-- 2. HTML5 フッター -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; <span id="current-year"></span> 一般社団法人 日本音響学会 音響教育委員会.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
